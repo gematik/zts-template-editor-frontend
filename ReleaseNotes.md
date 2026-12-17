@@ -2,6 +2,14 @@
 
 # Release Notes
 
+## 1.1.3 (2026-12)
+
+### changed
+
+- Updated nginx to 1.31.11
+- Updated dependencies
+- Updated base image
+
 ## 1.1.2 (2026-11)
 
 ### changed

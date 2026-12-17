@@ -47,23 +47,18 @@
     },
     "@parcel/watcher": {
       "name": "@parcel/watcher",
-      "severity": "low",
+      "severity": "high",
       "isDirect": false,
       "via": [
-        "is-glob"
+        "is-glob",
+        "picomatch"
       ],
-      "effects": [
-        "sass"
-      ],
+      "effects": [],
       "range": ">=2.1.0",
       "nodes": [
         "node_modules/@parcel/watcher"
       ],
-      "fixAvailable": {
-        "name": "vite",
-        "version": "5.3.6",
-        "isSemVerMajor": true
-      }
+      "fixAvailable": true
     },
     "@tailwindcss/typography": {
       "name": "@tailwindcss/typography",
@@ -85,10 +80,11 @@
     },
     "@vue-macros/common": {
       "name": "@vue-macros/common",
-      "severity": "low",
+      "severity": "high",
       "isDirect": false,
       "via": [
-        "@vue/compiler-sfc"
+        "@vue/compiler-sfc",
+        "unplugin-utils"
       ],
       "effects": [],
       "range": "*",
@@ -142,16 +138,15 @@
       ],
       "effects": [
         "@vue-macros/common",
-        "vue",
-        "vue-router"
+        "vue"
       ],
       "range": ">=3.0.0-alpha.0",
       "nodes": [
         "node_modules/@vue/compiler-sfc"
       ],
       "fixAvailable": {
-        "name": "vue-router",
-        "version": "4.6.5",
+        "name": "vue",
+        "version": "3.2.12",
         "isSemVerMajor": true
       }
     },
@@ -292,7 +287,7 @@
       "isDirect": false,
       "via": [
         {
-          "source": 6,
+          "source": 7,
           "name": "estree-walker",
           "dependency": "estree-walker",
           "title": "Architecture-Quality",
@@ -315,13 +310,27 @@
       ],
       "fixAvailable": false
     },
+    "fdir": {
+      "name": "fdir",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "picomatch"
+      ],
+      "effects": [],
+      "range": ">=5.2.1",
+      "nodes": [
+        "node_modules/fdir"
+      ],
+      "fixAvailable": true
+    },
     "has-flag": {
       "name": "has-flag",
       "severity": "low",
       "isDirect": false,
       "via": [
         {
-          "source": 8,
+          "source": 9,
           "name": "has-flag",
           "dependency": "has-flag",
           "title": "Architecture-Quality",
@@ -341,7 +350,7 @@
       ],
       "fixAvailable": {
         "name": "vite",
-        "version": "5.3.6",
+        "version": "6.2.7",
         "isSemVerMajor": true
       }
     },
@@ -351,7 +360,7 @@
       "isDirect": false,
       "via": [
         {
-          "source": 7,
+          "source": 8,
           "name": "is-extglob",
           "dependency": "is-extglob",
           "title": "Architecture-Quality",
@@ -369,11 +378,7 @@
       "nodes": [
         "node_modules/is-extglob"
       ],
-      "fixAvailable": {
-        "name": "vite",
-        "version": "5.3.6",
-        "isSemVerMajor": true
-      }
+      "fixAvailable": true
     },
     "is-glob": {
       "name": "is-glob",
@@ -400,11 +405,7 @@
       "nodes": [
         "node_modules/is-glob"
       ],
-      "fixAvailable": {
-        "name": "vite",
-        "version": "5.3.6",
-        "isSemVerMajor": true
-      }
+      "fixAvailable": true
     },
     "naive-ui": {
       "name": "naive-ui",
@@ -423,6 +424,47 @@
       "fixAvailable": {
         "name": "naive-ui",
         "version": "0.0.1",
+        "isSemVerMajor": true
+      }
+    },
+    "picomatch": {
+      "name": "picomatch",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 6,
+          "name": "picomatch",
+          "dependency": "picomatch",
+          "title": "Security Vulnerability Severity >= 4",
+          "url": "https://nexus-iq-server.prod.ccs.gematik.solutions/ui/links/vln/CVE-2026-138148",
+          "severity": "high",
+          "cwe": [
+            "CWE-185"
+          ],
+          "cvss": {
+            "score": "6.9",
+            "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
+          },
+          "range": "<=4.0.7"
+        }
+      ],
+      "effects": [
+        "@parcel/watcher",
+        "fdir",
+        "tinyglobby",
+        "unplugin",
+        "unplugin-utils",
+        "vite",
+        "vue-router"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/picomatch"
+      ],
+      "fixAvailable": {
+        "name": "vue-router",
+        "version": "4.6.5",
         "isSemVerMajor": true
       }
     },
@@ -446,34 +488,11 @@
         "isSemVerMajor": true
       }
     },
-    "sass": {
-      "name": "sass",
-      "severity": "low",
-      "isDirect": false,
-      "via": [
-        "@parcel/watcher"
-      ],
-      "effects": [
-        "sass-embedded-all-unknown",
-        "sass-embedded-unknown-all"
-      ],
-      "range": ">=1.79.5",
-      "nodes": [
-        "node_modules/sass"
-      ],
-      "fixAvailable": {
-        "name": "vite",
-        "version": "5.3.6",
-        "isSemVerMajor": true
-      }
-    },
     "sass-embedded": {
       "name": "sass-embedded",
       "severity": "low",
       "isDirect": true,
       "via": [
-        "sass-embedded-all-unknown",
-        "sass-embedded-unknown-all",
         "supports-color",
         "varint"
       ],
@@ -486,41 +505,7 @@
       ],
       "fixAvailable": {
         "name": "vite",
-        "version": "5.3.6",
-        "isSemVerMajor": true
-      }
-    },
-    "sass-embedded-all-unknown": {
-      "name": "sass-embedded-all-unknown",
-      "severity": "low",
-      "isDirect": false,
-      "via": [
-        "sass"
-      ],
-      "effects": [],
-      "range": "*",
-      "nodes": [
-        "node_modules/sass-embedded-all-unknown"
-      ],
-      "fixAvailable": true
-    },
-    "sass-embedded-unknown-all": {
-      "name": "sass-embedded-unknown-all",
-      "severity": "low",
-      "isDirect": false,
-      "via": [
-        "sass"
-      ],
-      "effects": [
-        "sass-embedded"
-      ],
-      "range": "*",
-      "nodes": [
-        "node_modules/sass-embedded-unknown-all"
-      ],
-      "fixAvailable": {
-        "name": "vite",
-        "version": "5.3.6",
+        "version": "6.2.7",
         "isSemVerMajor": true
       }
     },
@@ -551,9 +536,54 @@
       ],
       "fixAvailable": {
         "name": "vite",
-        "version": "5.3.6",
+        "version": "6.2.7",
         "isSemVerMajor": true
       }
+    },
+    "tinyglobby": {
+      "name": "tinyglobby",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "fdir",
+        "picomatch"
+      ],
+      "effects": [],
+      "range": "*",
+      "nodes": [
+        "node_modules/tinyglobby"
+      ],
+      "fixAvailable": true
+    },
+    "unplugin": {
+      "name": "unplugin",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "picomatch"
+      ],
+      "effects": [],
+      "range": ">=2.3.0",
+      "nodes": [
+        "node_modules/unplugin"
+      ],
+      "fixAvailable": true
+    },
+    "unplugin-utils": {
+      "name": "unplugin-utils",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "picomatch"
+      ],
+      "effects": [
+        "@vue-macros/common"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/unplugin-utils"
+      ],
+      "fixAvailable": true
     },
     "util-deprecate": {
       "name": "util-deprecate",
@@ -611,16 +641,18 @@
       ],
       "fixAvailable": {
         "name": "vite",
-        "version": "5.3.6",
+        "version": "6.2.7",
         "isSemVerMajor": true
       }
     },
     "vite": {
       "name": "vite",
-      "severity": "low",
+      "severity": "high",
       "isDirect": true,
       "via": [
-        "sass-embedded"
+        "picomatch",
+        "sass-embedded",
+        "tinyglobby"
       ],
       "effects": [
         "vue-router"
@@ -631,7 +663,7 @@
       ],
       "fixAvailable": {
         "name": "vite",
-        "version": "5.3.6",
+        "version": "6.2.7",
         "isSemVerMajor": true
       }
     },
@@ -661,12 +693,16 @@
     },
     "vue-router": {
       "name": "vue-router",
-      "severity": "low",
+      "severity": "high",
       "isDirect": true,
       "via": [
         "@vue-macros/common",
         "@vue/compiler-sfc",
         "ast-walker-scope",
+        "picomatch",
+        "tinyglobby",
+        "unplugin",
+        "unplugin-utils",
         "vite",
         "vue"
       ],
@@ -699,19 +735,19 @@
   "metadata": {
     "vulnerabilities": {
       "info": 0,
-      "low": 32,
+      "low": 25,
       "moderate": 0,
-      "high": 0,
+      "high": 9,
       "critical": 0,
-      "total": 32
+      "total": 34
     },
     "dependencies": {
-      "prod": 174,
-      "dev": 102,
-      "optional": 82,
+      "prod": 176,
+      "dev": 101,
+      "optional": 85,
       "peer": 0,
       "peerOptional": 0,
-      "total": 357
+      "total": 361
     }
   }
 }
